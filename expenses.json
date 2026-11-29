@@ -23,5 +23,10 @@
     "date": "29-11-2026",
     "description": "motorcycle",
     "amount": 2900.0
+  },
+  {
+    "date": "29-11-2026",
+    "description": "expense",
+    "amount": 100.0
   }
 ]
