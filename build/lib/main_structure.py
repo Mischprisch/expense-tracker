@@ -77,19 +77,14 @@ def summary(month):
     except ValueError:
         print("Put in a number between 1 and 12")
         return
-    try:
-        for expense in all_expenses:
-            m = expense["date"][3] + expense["date"][4]
-            d = dt.datetime.strptime(f"{month}", "%m")
-            d = d.strftime("%B")
-            if m == month and m in expense["date"]:
-                expense_m = expense
-                print(expense_m)
-                sum_m = sum(expense_m["amount"])
-                sum_m = sum_m + expense_m["amount"]
-        print(f"Total expenses for {d}: €{round(sum_m, 2)}")
-    except UnboundLocalError:
-        print(f"no expenses found for {d}")
+    for expense in all_expenses:
+        m = expense["date"][3] + expense["date"][4]
+        d = dt.datetime.strptime(f"{month}", "%m")
+        d = d.strftime("%B")
+        if m in expense["date"]:
+            expense_m = expense
+            total = sum(expense_m["amount"] for expense_m in all_expenses)
+    print(f"Total expenses for {d}: €{round(total, 2)}")
 
 
 

@@ -57,16 +57,17 @@ def update_expense(id,description,amount):
     except IndexError:
         print("list index out of range")
 
+
 def list_expenses():
-    print("ID  Date         Description  Amount\n")
+    print("ID   Date          Description                         Amount\n")
     for expense in all_expenses:
-        print(f"{all_expenses.index(expense) + 1}   {expense["date"]}   {expense["description"]}  €{expense["amount"]}")
+        print(f"{all_expenses.index(expense) + 1:<2}   {expense["date"]:<11}   {expense["description"]:<30}      €{expense["amount"]}")
 
 
 def summary(month):
     if month == None:
         total = sum(expense["amount"] for expense in all_expenses)
-        print(f"Total expenses: €{total}")
+        print(f"Total expenses: €{round(total, 2)}")
         return
     if len(month) == 1:
         month = "0" + month
@@ -77,18 +78,18 @@ def summary(month):
     except ValueError:
         print("Put in a number between 1 and 12")
         return
-    for expense in all_expenses:
-        m = expense["date"][3] + expense["date"][4]
-        d = dt.datetime.strptime(f"{month}", "%m")
-        d = d.strftime("%B")
-        total = sum(expense["amount"] for expense["date"][m] in all_expenses)
-    print(f"Total expenses for {d}: €{round(total, 2)}")
-
+    d = dt.datetime.strptime(f"{month}", "%m")
+    d = d.strftime("%B")
+    total_m = sum(expense["amount"] for expense in all_expenses if expense["date"][3:5] == month)
+    print(f"Total expenses for {d}: €{round(total_m, 2)}")
 
 
 def delete_expense(id):
+    if id < 1:
+        print("Put in a number that is 1 or more")
+        return
     try:
-        expense = all_expenses[int(id)-1]
+        expense = all_expenses[id-1]
         all_expenses.remove(expense)
         print("Expense deleted successfully")
     except IndexError:
@@ -115,7 +116,7 @@ def main():
     summary_parser.add_argument("-m","--month")
 
     delete_parser = commands.add_parser("delete")
-    delete_parser.add_argument("-id", "--id")
+    delete_parser.add_argument("-id", "--id",type=int)
 
     args = parser.parse_args()
 
